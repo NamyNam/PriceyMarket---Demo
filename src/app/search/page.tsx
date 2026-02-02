@@ -93,7 +93,7 @@ export default function SearchPage() {
     // 🔹 GRUPLAMA
     const map = new Map<string, GroupedProduct>();
 
-    (data as RawRow[] | null)?.forEach((row) => {
+    ((data ?? []) as unknown as RawRow[]).forEach((row) => {
       if (!row.products || !row.markets) return;
 
       const key = row.products.name;
